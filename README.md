@@ -1,43 +1,41 @@
-# linke
-本项目比较完备的实现了作为一个直播App的基本功能，比如本地视频流采集、播放、美颜、礼物、点赞出心等。
+# Linkee Studio
 
-![Linkee.10](http://upload-images.jianshu.io/upload_images/2004362-acd9765f38aa69b7.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
+[English](#english) · [简体中文](#简体中文) · [Original Objective-C app](https://github.com/liamxujia/linkee-studio/tree/v1.0.0)
 
-**美颜功能**使用的是BeautifyFace，本框架可以很快速的实现美颜功能，效果不错，它的底层还是基于的GPUImage，对GPUImage十分喜爱的Developer，可以参照BeautifyFace，写出一个属于自己的美颜功能，并且添加各种滤镜。
+## English
 
+Linkee Studio is an open-source iPhone app for solo live streamers. Preview a portrait shot, switch cameras, mute the microphone and broadcast to your own RTMP or RTMPS destination.
 
-**播放端**播放端用的针对RTMP优化过的ijkplayer（下面提供下载地址），ijkplayer是基于FFmpeg的跨平台播放器，这个开源项目已经被多个 App 使用，其中映客、美拍和斗鱼使用了 ijkplayer（目前GitHub5700+⭐️） 。在本文的末未提供了，已经打包好的ijkplayer，直接拖入项目就可以使用。省去了编译的过程（编译十分麻烦，并且容易出错）。
+**2.0 developer preview.** The first build uses the iPhone camera at 720 × 1280 with a 30 fps target. DJI Osmo Pocket 3 input, switching between devices and automatic failover are planned. This build has no DJI integration.
 
-**推流端**使用的是LFLiveKit，推流端可以选择很多GitHub上的开源项目替代LFLiveKit，比如VideoCore,和LiveVideoCoreSDK。商用的话可以选择各大厂商的SDK，网易直播云、七牛、腾讯、百度、新浪、其中金山直播云本人用过。使用直播云的好处就是能快速上线App，功能十分齐全，可以播放器和推流端，服务器一套下来，有专业客服人员帮助集成到工程中，缺点就是流量费太贵了，具体可以了解下各大厂商的收费标准。
+### Run on iPhone
 
+1. Open [LinkeeStudio.xcodeproj](LinkeeStudio.xcodeproj) in Xcode 26 or later. Swift Package Manager resolves [HaishinKit](https://github.com/HaishinKit/HaishinKit.swift).
+2. Select the LinkeeStudio target, choose your signing team and use a unique bundle identifier. Run on an iPhone with iOS 17 or later.
+3. Tap **Enable preview** and allow camera and microphone access. Preview stays on the device.
+4. Open **Set stream destination**. Enter the server URL (for example, `rtmps://example.com/live`) and paste the stream key into the separate field. Use a test destination that you control.
+5. Tap **Go live** and check the receiving end. Tap **End stream** to stop. Moving the app to the background also stops capture and streaming.
 
-[你想要的IJKMediaFramework.framework](http://pan.baidu.com/s/1eSLRmme)
+Use RTMPS on public networks. Plain RTMP sends the stream key and media in clear text. The app keeps your destination in memory for the current session. Use **Clear destination** to remove it.
 
-- **使用方法：**把以上两个项目下载后，打开520Linkee会有报错（**报缺少IJKMediaFramework.framework的错误**），解压IJKMediaFramework.framework.zip后直接拖进工程运行即可。
+## 简体中文
 
+Linkee Studio 是为单人直播设计的开源 iPhone 应用。可以竖屏预览、切换前后摄像头、静音麦克风，并向自选的 RTMP 或 RTMPS 地址推流。
 
-- **ijk播放端的代码(点赞出心、礼物)：**Class/Live/Controller/PlayViewController
+**2.0 开发预览版**使用 iPhone 摄像头，目标画面为 720 × 1280、30 帧每秒。Pocket 3 无线接入、双机位切换和断流时自动切换到手机仍在计划中。
 
-- **采集端代码（美颜、摄像头获取和切换）**：Class/Camera/View/StartLiveView
+### 真机运行
 
-- **推流服务器设置:**Class/Camera/View/StartLiveView最后一个代码块，建议搭建**自己的服务器**[Mac搭建nginx+rtmp服务器](http://www.jianshu.com/p/02222073b3f1)
+1. 使用 Xcode 26 或更高版本打开 [LinkeeStudio.xcodeproj](LinkeeStudio.xcodeproj)，等待 Swift Package Manager 解析依赖。
+2. 在 LinkeeStudio 的签名设置中选择开发团队，设置唯一的 Bundle ID，运行到 iOS 17 或更高版本的 iPhone。
+3. 点击 **Enable preview** 并允许访问相机和麦克风。预览画面仅在本机显示。
+4. 点击 **Set stream destination**，分别填写推流服务器地址和推流密钥。第一次测试建议使用自己控制的测试直播间。
+5. 点击 **Go live**，在接收端确认声音和画面。点击 **End stream** 或将应用切到后台即可停止推流。
 
-- **备用服务器地址（亲测可用）：**
-- rtmp://live.hkstv.hk.lxdns.com:1935/live/stream123
-- rtmp://live.hkstv.hk.lxdns.com:1935/live/hks
-（将hks名称改成其他的，比如aaa）
-- rtmp://202.69.69.180:443/live/aaa 
- (rtmp://202.69.69.180:443/webcast/bshdlive-pc)
-- rtmp://v1.one-tv.com:1935/live/aaa
-(rtmp://v1.one-tv.com:1935/live/mpegts.stream)
-- rtmp://203.207.99.19:1935/live/aaa
-(rtmp://203.207.99.19:1935/live/CCTV1)
-- rtmp://202.117.80.19:1935/live/aaa
-(rtmp://202.117.80.19:1935/live/live4)
-- rtmp://ams.studytv.cn/live/aaa 
-(rtmp://ams.studytv.cn/livepkgr/264)
-- rtmp://60.174.36.89:1935/live/aaa 
-(rtmp://60.174.36.89:1935/live/vod3)
+公网推流请使用 RTMPS。普通 RTMP 会明文传输密钥和音视频。推流设置仅保存在当前会话的内存中，可通过 **Clear destination** 清除。
 
-[想做一套直播系统？看我就够了](http://www.jianshu.com/p/5b1341e97757)
+## Legacy
 
+The original iOS live-streaming demo is preserved on [master](https://github.com/liamxujia/linkee-studio/tree/master) and tagged [v1.0.0](https://github.com/liamxujia/linkee-studio/tree/v1.0.0). Its external services and manual dependencies are obsolete.
+
+[MIT License](LICENSE)
