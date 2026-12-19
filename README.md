@@ -1,12 +1,27 @@
 # Linkee Studio
 
+**One Creator. Multiple Cameras. One Studio.**
+
 [English](#english) · [简体中文](#简体中文) · [Original Objective-C app](https://github.com/liamxujia/linkee-studio/tree/v1.0.0)
 
 ## English
 
-Linkee Studio is an open-source iPhone app for solo live streamers. Preview a portrait shot, switch cameras, mute the microphone and broadcast to your own RTMP or RTMPS destination.
+Linkee Studio is an open-source mobile live production studio for solo creators. Our goal is to let one person run a multicamera livestream from an iPhone, wherever they go.
 
-**2.0 developer preview.** The first build uses the iPhone camera at 720 × 1280 with a 30 fps target. DJI Osmo Pocket 3 input, switching between devices and automatic failover are planned. This build has no DJI integration.
+**The 2.0 developer preview supports only the iPhone's built-in cameras.** Preview a portrait shot, switch between the front and rear cameras, mute the microphone and stream to an RTMP or RTMPS destination. The target is 720 × 1280 at 30 fps.
+
+### An iPhone and one external camera (planned)
+
+Show a street market with a pocket gimbal camera or mount an action camera above a workbench for a close-up. Tap to switch to the iPhone's front camera when you want to answer a viewer's question.
+
+We plan to test the **DJI Osmo Pocket 3** first, then verify other models across brands. The aim is to make the same controls work with any supported camera.
+
+- **Connect the camera.** Linkee Studio sets up both shots without asking you to build scenes or enter a local RTMP address.
+- **Rehearse before going live.** Choose a backup shot and simulate a camera disconnect in the local preview. Check what viewers would see and which microphone they would hear.
+- **Switch with one hand.** See the live shot, active microphone and connection status on one screen.
+- **Stay on air if the camera disconnects.** Switch automatically to the backup shot. When the camera reconnects, preview it and decide when to cut back.
+
+The backup shot can keep you on air only while your iPhone stays connected to the streaming platform.
 
 ### Run on iPhone
 
@@ -20,9 +35,24 @@ Use RTMPS on public networks. Plain RTMP sends the stream key and media in clear
 
 ## 简体中文
 
-Linkee Studio 是为单人直播设计的开源 iPhone 应用。可以竖屏预览、切换前后摄像头、静音麦克风，并向自选的 RTMP 或 RTMPS 地址推流。
+**一个人，多个机位，一个导播台。**
 
-**2.0 开发预览版**使用 iPhone 摄像头，目标画面为 720 × 1280、30 帧每秒。Pocket 3 无线接入、双机位切换和断流时自动切换到手机仍在计划中。
+Linkee Studio 是一款面向个人创作者的开源移动导播台。我们的目标是让一个人用一部 iPhone，随时随地完成多机位直播。
+
+**2.0 开发预览版目前仅支持 iPhone 内置摄像头。** 可以竖屏预览、切换前后摄像头、静音麦克风，并向自选的 RTMP 或 RTMPS 地址推流。目标画面为 720 × 1280、每秒 30 帧。
+
+### 一部 iPhone 搭配一台外接相机（规划中）
+
+逛市集时，用口袋云台相机拍沿途的摊位。做手工时，把运动相机架在工作台上方，俯拍操作细节。想露脸回答观众的问题，点一下就能切到 iPhone 前置摄像头。
+
+我们计划先用 **DJI Osmo Pocket 3** 做真机验证，再逐款测试其他品牌和型号。目标是让你换了相机，依然能用熟悉的方式开播和切换机位。
+
+- **连接相机后**，Linkee Studio 自动设置两个机位，省去手动创建场景和填写本地 RTMP 地址的步骤。
+- **开播前**，选好备用机位，在本地预览里模拟一次相机掉线，确认届时观众会看到什么画面、听到哪支麦克风的声音。
+- **直播中**，单手切换机位，在同一个界面上查看当前播出的画面、正在使用的麦克风和连接状态。
+- **相机掉线时**，自动切到备用机位。相机恢复后，先预览画面，再由你决定何时切回。
+
+要在相机掉线时继续直播，iPhone 仍需与直播平台保持连接。
 
 ### 真机运行
 
